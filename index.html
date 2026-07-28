@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIMTREK™ V9 | Catalonia & Andorra Field Guide</title>
+<style>
+  :root {
+    --bg-main: #121417;
+    --card-bg: #1c2026;
+    --card-border: #2e3440;
+    --accent-gold: #e5a93c;
+    --accent-red: #d9381e;
+    --accent-teal: #4c8d96;
+    --badge-must: #2e7d32;
+    --badge-time: #f57f17;
+    --badge-skip: #546e7a;
+    --text-primary: #f0f4f8;
+    --text-secondary: #9da8b6;
+    --text-muted: #626d7a;
+    --mono-font: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--sans-font);
+    line-height: 1.5;
+    padding: 12px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Links Styling */
+  a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  a:hover, a:active {
+    text-decoration: underline;
+    opacity: 0.85;
+  }
+
+  /* Header Branding */
+  .hero-header {
+    background: linear-gradient(135deg, #1f242d 0%, #121417 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .brand-badge {
+    display: inline-block;
+    background: var(--accent-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+  }
+  .hero-subtitle {
+    font-size: 13px;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* Section Styling */
+  .day-header {
+    margin: 28px 0 12px 4px;
+    border-bottom: 2px solid var(--card-border);
+    padding-bottom: 6px;
+  }
+  .day-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .day-theme {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  /* Card Component */
+  .card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  /* Scorecard Grid */
+  .scorecard {
+    background: #181c22;
+    border: 1px solid #282e39;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 12px;
+    font-size: 12px;
+  }
+  .score-item { display: flex; justify-content: space-between; align-items: center; }
+  .score-label { color: var(--text-secondary); }
+  .score-stars { color: var(--accent-gold); font-family: var(--mono-font); font-size: 11px; }
+  .energy-pill {
+    grid-column: span 2;
+    text-align: center;
+    background: #222730;
+    border-radius: 6px;
+    padding: 4px;
+    margin-top: 4px;
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  /* Priority Badges */
+  .priority-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .badge-must { background: rgba(46, 125, 50, 0.25); color: #81c784; border: 1px solid #2e7d32; }
+  .badge-time { background: rgba(245, 127, 23, 0.25); color: #ffd54f; border: 1px solid #f57f17; }
+  .badge-skip { background: rgba(84, 110, 122, 0.25); color: #b0bec5; border: 1px solid #546e7a; }
+
+  /* Map Container & Screenshot Placeholder */
+  .map-container {
+    background: #16191d;
+    border: 1px solid #2d333d;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .map-header {
+    background: #21262f;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #2d333d;
+  }
+  .map-img-placeholder {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: #121519;
+  }
+
+  /* Navigation Block */
+  .nav-box {
+    background: rgba(76, 141, 150, 0.12);
+    border: 1px solid var(--accent-teal);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+  }
+  .nav-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-teal);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    padding-left: 4px;
+  }
+  .nav-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-arrow {
+    color: var(--accent-teal);
+    font-size: 11px;
+    padding-left: 2px;
+  }
+
+  /* Maps Link Card */
+  .maps-link-card {
+    background: #222730;
+    border: 1px solid #343c4a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Neutral Hotel Reservation Card */
+  .wallet-card {
+    background: linear-gradient(145deg, #212732 0%, #171b22 100%);
+    border: 1px solid #384252;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 10px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .wallet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-primary);
+    border-bottom: 1px solid #2e3644;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wallet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 12px;
+    font-size: 11px;
+  }
+  .wallet-field { display: flex; flex-direction: column; }
+  .wallet-label { color: var(--text-secondary); text-transform: uppercase; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; }
+  .wallet-value { color: var(--text-primary); font-weight: 600; font-family: var(--sans-font); }
+  .wallet-value-mono { font-family: var(--mono-font); color: var(--accent-gold); font-weight: 700; }
+
+  /* Compact Attraction Metadata Grid */
+  .attraction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 10px;
+    background: #161a20;
+    border: 1px solid #282f3a;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 11px;
+  }
+  .attraction-item { display: flex; align-items: center; gap: 6px; color: var(--text-primary); }
+  .attraction-full { grid-column: span 2; }
+
+  /* Driving Info Panel */
+  .drive-card {
+    background: #191d24;
+    border: 1px solid #2d3442;
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: 11px;
+  }
+  .drive-title { font-weight: 800; color: var(--accent-gold); text-transform: uppercase; margin-bottom: 4px; font-size: 10px; }
+
+  /* Next Stop Transition Box */
+  .next-stop-box {
+    background: #232934;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .next-stop-label { color: var(--accent-teal); text-transform: uppercase; font-size: 9px; letter-spacing: 0.8px; }
+  .next-stop-name { color: var(--text-primary); }
+  .next-stop-drive { color: var(--accent-gold); font-family: var(--mono-font); }
+
+  /* Timeline List */
+  .timeline {
+    position: relative;
+    padding-left: 18px;
+    margin-top: 10px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--card-border);
+  }
+  .timeline-event {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .timeline-event::before {
+    content: '';
+    position: absolute;
+    left: -17px;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--card-bg);
+  }
+  .time-stamp {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--accent-teal);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .event-desc { font-size: 13px; color: var(--text-primary); font-weight: 700; }
+  .event-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* Structured Content Blocks */
+  .block-box {
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .block-title {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-size: 10px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .block-why { background: rgba(76, 141, 150, 0.1); border-left: 3px solid var(--accent-teal); color: #cbe3e6; }
+  .block-why .block-title { color: var(--accent-teal); }
+
+  .block-design { background: rgba(229, 169, 60, 0.08); border-left: 3px solid var(--accent-gold); color: #e2d3b7; }
+  .block-design .block-title { color: var(--accent-gold); }
+
+  .block-photo { background: rgba(217, 56, 30, 0.1); border-left: 3px solid var(--accent-red); color: #f5c4bd; }
+  .block-photo .block-title { color: var(--accent-red); }
+
+  .block-food { background: rgba(156, 39, 176, 0.1); border-left: 3px solid #ab47bc; color: #e1bee7; }
+  .block-food .block-title { color: #ab47bc; }
+
+  .block-weather { background: rgba(255, 193, 7, 0.1); border-left: 3px solid #ffca28; color: #fff8e1; }
+  .block-weather .block-title { color: #ffca28; }
+
+  .block-fallback { background: rgba(217, 56, 30, 0.15); border: 1px solid var(--accent-red); color: #ffffff; margin-top: 12px; }
+  .block-fallback .block-title { color: #ff8a80; font-size: 11px; }
+
+  /* Checklist */
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #252a33;
+    font-size: 12px;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  input[type="checkbox"] { accent-color: var(--accent-gold); width: 15px; height: 15px; }
+
+  .walking-loop {
+    background: #14171c;
+    border: 1px solid #2d333d;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 8px 0;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--accent-gold);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <div class="hero-header">
+    <span class="brand-badge">TIMTREK™ Field Guide V9</span>
+    <h1 class="hero-title">CATALONIA & ANDORRA</h1>
+    <div class="hero-subtitle">Stone • Fire • Sky | Production Field Guide</div>
+  </div>
+
+  <!-- PHILOSOPHY CARD -->
+  <div class="card" style="border-color: var(--accent-gold);">
+    <div class="block-title" style="color: var(--accent-gold);">📐 Driving & Travel Philosophy</div>
+    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+      Every location, hotel, parking lot, phone number, and address in this guide launches direct Google Maps Navigation or places calls instantly on the road.
+    </p>
+  </div>
+
+  <!-- PRE-TRIP CHECKLIST -->
+  <div class="card">
+    <div class="block-title" style="color: var(--text-primary); margin-bottom: 8px;">📋 Pre-Departure Essentials</div>
+    <div class="checklist-item"><input type="checkbox"> Delta App logged in (PNR: GO4SDM)</div>
+    <div class="checklist-item"><input type="checkbox"> Google Wallet boarding passes saved</div>
+    <div class="checklist-item"><input type="checkbox"> Offline Google Maps verified</div>
+    <div class="checklist-item"><input type="checkbox"> Passport</div>
+    <div class="checklist-item"><input type="checkbox"> Driver's License</div>
+    <div class="checklist-item"><input type="checkbox"> CPAP</div>
+    <div class="checklist-item"><input type="checkbox"> Zepbound</div>
+    <div class="checklist-item"><input type="checkbox"> European USB-C chargers</div>
+    <div class="checklist-item"><input type="checkbox"> Reservation confirmations downloaded</div>
+  </div>
+
+  <!-- ==========================================
+       DAY 1
+       ========================================== -->
+  <div class="day-header">
+    <div class="day-title">Friday, July 31</div>
+    <div class="day-theme">Theme: Leave the City Behind</div>
+  </div>
+
+  <div class="scorecard">
+    <div class="score-item"><span class="score-label">Architecture</span><span class="score-stars">★★★★☆</span></div>
+    <div class="score-item"><span class="score-label">Landscape</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="score-item"><span class="score-label">Photography</span><span class="score-stars">★★★★☆</span></div>
+    <div class="score-item"><span class="score-label">Food</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="score-item"><span class="score-label">Walking</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="score-item"><span class="score-label">Driving</span><span class="score-stars">★★☆☆☆</span></div>
+    <div class="energy-pill">Energy: 🟢 Easy (Absorbs Jet Lag & Transit)</div>
+  </div>
+
+  <!-- ROUTE MAP SCREENSHOT -->
+  <div class="map-container">
+    <div class="map-header">Google Maps Route: BCN Airport ➔ Cardona</div>
+    <img src="map_day1_bcn_cardona.png" alt="Google Maps Route: BCN to Cardona" class="map-img-placeholder" style="min-height: 140px;" />
+  </div>
+
+  <!-- TODAY'S NAVIGATION FLOW -->
+  <div class="nav-box">
+    <div class="nav-title">🧭 Launch Navigation in Google Maps</div>
+    <div class="nav-flow">
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Barcelona+Airport+Terminal+1" target="_blank" rel="noopener">Barcelona Airport Terminal 1</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Aeri+de+Montserrat" target="_blank" rel="noopener">Aeri de Montserrat Cable Car</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Bremon+Cardona+Spain" target="_blank" rel="noopener">Hotel Bremon (Cardona)</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Placa+de+la+Fira+Cardona" target="_blank" rel="noopener">Plaça de la Fira (Old Town Plaza)</a></div>
+    </div>
+  </div>
+
+  <!-- DRIVE INFO -->
+  <div class="drive-card">
+    <div class="drive-title">🚗 Drive Metrics: BCN ➔ Cardona</div>
+    ⏱ <strong>Driving Time:</strong> ~1 hr 30 min (98 km)<br>
+    🛣 <strong>Roads:</strong> C-32 North ➔ C-55 North<br>
+    🌄 <strong>Scenery:</strong> Industrial coast giving way to jagged inland mountain ridges on C-55<br>
+    💳 <strong>Tolls:</strong> Yes (C-32 highway toll section)<br>
+    ⛰ <strong>Road Type:</strong> Easy highway ➔ Moderate 2-lane inland valley road
+  </div>
+
+  <div class="card">
+    <span class="priority-badge badge-must">🟢 MUST DO</span>
+    <h3 style="font-size: 15px; margin-bottom: 4px;">Cardona Arrival & Hotel Bremon</h3>
+
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Bremon+Cardona+Spain" target="_blank" rel="noopener">Hotel Bremon Cardona</a>
+    </div>
+
+    <!-- HOTEL RESERVATION CARD -->
+    <div class="wallet-card">
+      <div class="wallet-title">
+        <span>🏨 <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Bremon+Cardona+Spain" target="_blank" rel="noopener">Hotel Bremon by Grup Duquessa</a></span>
+        <span style="font-size: 10px; color: var(--accent-gold);">CARDONA</span>
+      </div>
+      <div class="wallet-grid">
+        <div class="wallet-field">
+          <span class="wallet-label">Address</span>
+          <span class="wallet-value"><a href="https://www.google.com/maps/dir/?api=1&destination=Cambres+15+08261+Cardona+Spain" target="_blank" rel="noopener">Cambres 15, 08261 Cardona, Spain</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Phone</span>
+          <span class="wallet-value"><a href="tel:+34938684902">+34 938 68 49 02</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Confirmation</span>
+          <span class="wallet-value-mono">6542086542</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Breakfast</span>
+          <span class="wallet-value">Included (Catalan Spread)</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Check-in / Out</span>
+          <span class="wallet-value">3:00 PM / 12:00 PM</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Parking Notes</span>
+          <span class="wallet-value"><a href="https://www.google.com/maps/dir/?api=1&destination=Aparcament+Municipal+Cardona" target="_blank" rel="noopener">Municipal Lot Nearby</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE DAY 1 -->
+    <div class="timeline">
+      <div class="timeline-event">
+        <div class="time-stamp">12:50 PM</div>
+        <div class="event-desc">Land at BCN Terminal 1</div>
+        <div class="event-sub">Flight DL 194 (Delta One). Clear passport control & retrieve baggage.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">1:00 PM</div>
+        <div class="event-desc">National Car Rental Pickup</div>
+        <div class="event-sub">Conf: 2125793731 | Compact Elite Mercedes A-Class or similar.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">~1:45 PM – 3:15 PM</div>
+        <div class="event-desc">Drive C-32 N ➔ C-55 N to Cardona</div>
+        <div class="event-sub">Inland transition route (~1h 30m).</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">3:15 PM</div>
+        <div class="event-desc">Check-in at Hotel Bremon</div>
+        <div class="event-sub">Unpack, rest, and reset.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">4:30 PM – 6:30 PM</div>
+        <div class="event-desc">Old Town Wandering</div>
+        <div class="event-sub">Explore Cardona's narrow stone streets and Plaça de la Fira (~2 hours).</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">Evening</div>
+        <div class="event-desc">Plaza Dinner & Blue Hour Walk</div>
+        <div class="event-sub">Dine outdoors in old town square, then stroll uphill toward castle ruins.</div>
+      </div>
+    </div>
+
+    <div class="block-box block-weather">
+      <div class="block-title">⛅ WEATHER BONUS: MONTSERRAT</div>
+      <span class="priority-badge badge-time">🟡 IF YOU HAVE TIME</span><br>
+      Only if sunny, energized, and out of airport by 1:45 PM. Ride <a href="https://www.google.com/maps/dir/?api=1&destination=Aeri+de+Montserrat" target="_blank" rel="noopener">Aeri Cable Car</a>. Focus purely on geological towers. Max 2 hours. Skip monastery.
+    </div>
+
+    <div class="block-box block-design">
+      <div class="block-title">📐 ARLO'S DESIGN NOTE</div>
+      Cardona exists because of salt. Observe how medieval stone housing spirals upwards, using salt wealth to fortify the central castle.
+    </div>
+
+    <div class="block-box block-food">
+      <div class="block-title">🍷 FOOD STRATEGY</div>
+      Choose whichever restaurant has the best outdoor seating on <a href="https://www.google.com/maps/dir/?api=1&destination=Placa+de+la+Fira+Cardona" target="_blank" rel="noopener">Plaça de la Fira</a>. Order pan con tomate and cured ham. No reviews needed.
+    </div>
+
+    <div class="block-box block-fallback">
+      <div class="block-title">🚨 IF I FALL BEHIND TODAY:</div>
+      <strong>Skip Montserrat.</strong> Drive straight to Cardona and enjoy the old town blue hour walk.
+    </div>
+
+    <!-- NEXT STOP BOX -->
+    <div class="next-stop-box">
+      <div>
+        <div class="next-stop-label">NEXT STOP</div>
+        <div class="next-stop-name"><a href="https://www.google.com/maps/dir/?api=1&destination=Cardona+Castle+Spain" target="_blank" rel="noopener">Cardona Castle & Salt Mine</a></div>
+      </div>
+      <div class="next-stop-drive">5 MIN DRIVE</div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       DAY 2
+       ========================================== -->
+  <div class="day-header">
+    <div class="day-title">Saturday, August 1</div>
+    <div class="day-theme">Theme: Stone & Salt</div>
+  </div>
+
+  <div class="scorecard">
+    <div class="score-item"><span class="score-label">Architecture</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Landscape</span><span class="score-stars">★★★★☆</span></div>
+    <div class="score-item"><span class="score-label">Photography</span><span class="score-stars">★★★★☆</span></div>
+    <div class="score-item"><span class="score-label">Food</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="score-item"><span class="score-label">Walking</span><span class="score-stars">★★★★☆</span></div>
+    <div class="score-item"><span class="score-label">Driving</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="energy-pill">Energy: 🟡 Moderate</div>
+  </div>
+
+  <!-- ROUTE MAP SCREENSHOT -->
+  <div class="map-container">
+    <div class="map-header">Google Maps Route: Cardona ➔ Escaldes-Engordany</div>
+    <img src="map_day2_cardona_andorra.png" alt="Google Maps Route: Cardona to Andorra" class="map-img-placeholder" style="min-height: 140px;" />
+  </div>
+
+  <!-- TODAY'S NAVIGATION FLOW -->
+  <div class="nav-box">
+    <div class="nav-title">🧭 Launch Navigation in Google Maps</div>
+    <div class="nav-flow">
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Cardona+Castle+Spain" target="_blank" rel="noopener">Cardona Castle</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Salt+Mountain+Cultural+Park+Cardona" target="_blank" rel="noopener">Salt Mountain Cultural Park</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Cathedral+of+Santa+Maria+d'Urgell+La+Seu+d'Urgell" target="_blank" rel="noopener">La Seu d'Urgell Cathedral Square</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=The+Blackpine+Hotel+Andorra" target="_blank" rel="noopener">The Blackpine Hotel (Andorra)</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Radio+Andorra+Escaldes+Engordany" target="_blank" rel="noopener">Radio Andorra Performance Pavilion</a></div>
+    </div>
+  </div>
+
+  <!-- DRIVE INFO -->
+  <div class="drive-card">
+    <div class="drive-title">🚗 Drive Metrics: Cardona ➔ Escaldes-Engordany</div>
+    ⏱ <strong>Driving Time:</strong> ~1 hr 55 min (108 km)<br>
+    🛣 <strong>Roads:</strong> C-14 North ➔ N145 ➔ CG-1 (Andorra Border Crossing)<br>
+    🌄 <strong>Scenery:</strong> Pyrenean foothills, river gorges, high alpine mountain entry<br>
+    💳 <strong>Tolls:</strong> None<br>
+    ⛰ <strong>Road Type:</strong> Winding mountain highway (easy to moderate)
+  </div>
+
+  <!-- ATTRACTION CARD 1 -->
+  <div class="card">
+    <span class="priority-badge badge-must">🟢 MUST DO</span>
+    <h3 style="font-size: 15px; margin-bottom: 4px;">Cardona Castle & Salt Mine</h3>
+    
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Cardona+Castle+Spain" target="_blank" rel="noopener">Cardona Castle Spain</a>
+    </div>
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> 90–120 min</div>
+      <div class="attraction-item">🚶 <strong>Walking:</strong> Moderate uphill</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Aparcament+Castell+de+Cardona" target="_blank" rel="noopener">Upper Visitor Lot</a></div>
+      <div class="attraction-item">🎟 <strong>Ticket:</strong> Required</div>
+      <div class="attraction-item">🚻 <strong>Restrooms:</strong> On site</div>
+      <div class="attraction-item">📐 <strong>Focus:</strong> Wall thickness</div>
+    </div>
+
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Salt+Mountain+Cultural+Park+Cardona" target="_blank" rel="noopener">Salt Mountain Cultural Park Cardona</a>
+    </div>
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> 60–90 min</div>
+      <div class="attraction-item">🚶 <strong>Walking:</strong> Guided/stairs</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Salt+Mountain+Cultural+Park+Cardona" target="_blank" rel="noopener">Main Park Lot</a></div>
+      <div class="attraction-item">🎟 <strong>Ticket:</strong> 🎟 Reserve Ahead</div>
+      <div class="attraction-item">🚻 <strong>Restrooms:</strong> On site</div>
+      <div class="attraction-item">⛏ <strong>Focus:</strong> Salt geology</div>
+    </div>
+  </div>
+
+  <!-- ATTRACTION CARD 2 -->
+  <div class="card">
+    <span class="priority-badge badge-time">🟡 IF YOU HAVE TIME</span>
+    <h3 style="font-size: 15px; margin-bottom: 4px;">La Seu d'Urgell Pitstop</h3>
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Cathedral+of+Santa+Maria+d'Urgell+La+Seu+d'Urgell" target="_blank" rel="noopener">La Seu d'Urgell Cathedral</a>
+    </div>
+
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> ~45 min</div>
+      <div class="attraction-item">🚶 <strong>Walking:</strong> Easy flat</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Cathedral+of+Santa+Maria+d'Urgell+La+Seu+d'Urgell" target="_blank" rel="noopener">Perimeter Lot</a></div>
+      <div class="attraction-item">🎟 <strong>Ticket:</strong> Free stroll</div>
+      <div class="attraction-item attraction-full">☕ <strong>Focus:</strong> Espresso under medieval arcades on <a href="https://www.google.com/maps/dir/?api=1&destination=Carrer+dels+Canonges+La+Seu+d'Urgell" target="_blank" rel="noopener">Carrer dels Canonges</a></div>
+    </div>
+  </div>
+
+  <!-- HOTEL CARD -->
+  <div class="card">
+    <span class="priority-badge badge-must">🟢 MUST DO</span>
+    <h3 style="font-size: 15px; margin-bottom: 4px;">Andorra Arrival & Radio Show</h3>
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=The+Blackpine+Hotel+Andorra" target="_blank" rel="noopener">The Blackpine Hotel Andorra</a>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-title">
+        <span>🏨 <a href="https://www.google.com/maps/dir/?api=1&destination=The+Blackpine+Hotel+Andorra" target="_blank" rel="noopener">The Blackpine Hotel</a></span>
+        <span style="font-size: 10px; color: var(--accent-gold);">ANDORRA</span>
+      </div>
+      <div class="wallet-grid">
+        <div class="wallet-field">
+          <span class="wallet-label">Address</span>
+          <span class="wallet-value"><a href="https://www.google.com/maps/dir/?api=1&destination=Placa+Coprinceps+4+Escaldes+Engordany+Andorra" target="_blank" rel="noopener">Plaça Coprínceps 4, Escaldes-Engordany</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Phone</span>
+          <span class="wallet-value"><a href="tel:+376692403651">+376 692 403 651</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Confirmation</span>
+          <span class="wallet-value-mono">1000571271</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Rate / Stay</span>
+          <span class="wallet-value">€408.14 (2 nights)</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Check-in / Out</span>
+          <span class="wallet-value">3:00 PM / 12:00 PM</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Parking Notes</span>
+          <span class="wallet-value"><a href="https://www.google.com/maps/dir/?api=1&destination=The+Blackpine+Hotel+Andorra" target="_blank" rel="noopener">Hotel Garage / Public Parking</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE DAY 2 -->
+    <div class="timeline">
+      <div class="timeline-event">
+        <div class="time-stamp">Morning</div>
+        <div class="event-desc">Cardona Castle & Salt Mountain</div>
+        <div class="event-sub">Inspect fortress sightlines and underground salt galleries.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">1:00 PM</div>
+        <div class="event-desc">Drive C-14 North to Andorra</div>
+        <div class="event-sub">Stop in La Seu d'Urgell for coffee under medieval stone arcades.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">3:00 PM</div>
+        <div class="event-desc">Check-in at Blackpine Hotel</div>
+        <div class="event-sub">Unpack and relax. Do not rush to the performance.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">Evening</div>
+        <div class="event-desc">Light Dinner & Radio by Cirque du Soleil</div>
+        <div class="event-sub">Arrive 30–45 min early. Walk the <a href="https://www.google.com/maps/dir/?api=1&destination=Passeig+del+Riu+Escaldes+Engordany" target="_blank" rel="noopener">Valira River Promenade</a> before showtime.</div>
+      </div>
+    </div>
+
+    <div class="block-box block-fallback">
+      <div class="block-title">🚨 IF I FALL BEHIND TODAY:</div>
+      <strong>Skip La Seu d'Urgell coffee.</strong> Drive directly to Blackpine Hotel to protect rest time before Cirque.
+    </div>
+
+    <div class="next-stop-box">
+      <div>
+        <div class="next-stop-label">NEXT STOP</div>
+        <div class="next-stop-name"><a href="https://www.google.com/maps/dir/?api=1&destination=Mirador+Roc+del+Quer+Canillo+Andorra" target="_blank" rel="noopener">Mirador Roc del Quer (Andorra Circuit)</a></div>
+      </div>
+      <div class="next-stop-drive">15 MIN DRIVE</div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       DAY 3
+       ========================================== -->
+  <div class="day-header">
+    <div class="day-title">Sunday, August 2</div>
+    <div class="day-theme">Theme: Mountain Kingdom</div>
+  </div>
+
+  <div class="scorecard">
+    <div class="score-item"><span class="score-label">Architecture</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Landscape</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Photography</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Food</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="score-item"><span class="score-label">Walking</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="score-item"><span class="score-label">Driving</span><span class="score-stars">★★☆☆☆</span></div>
+    <div class="energy-pill">Energy: 🟡 Moderate (Curated Driving Day)</div>
+  </div>
+
+  <!-- ROUTE MAP SCREENSHOT -->
+  <div class="map-container">
+    <div class="map-header">Google Maps Route: Andorra Mountain Circuit</div>
+    <img src="map_day3_andorra_loop.png" alt="Google Maps Route: Andorra Circuit" class="map-img-placeholder" style="min-height: 140px;" />
+  </div>
+
+  <!-- TODAY'S NAVIGATION FLOW -->
+  <div class="nav-box">
+    <div class="nav-title">🧭 Launch Navigation in Google Maps</div>
+    <div class="nav-flow">
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=The+Blackpine+Hotel+Andorra" target="_blank" rel="noopener">The Blackpine Hotel</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Mirador+Roc+del+Quer+Canillo+Andorra" target="_blank" rel="noopener">Mirador Roc del Quer</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Pont+Tibeta+Canillo+Andorra" target="_blank" rel="noopener">Canillo Tibetan Bridge</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Ordino+Andorra" target="_blank" rel="noopener">Ordino Historic Center</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Vall+dIncles+Andorra" target="_blank" rel="noopener">Vall d'Incles</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=The+Blackpine+Hotel+Andorra" target="_blank" rel="noopener">The Blackpine Hotel</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Radio+Andorra+Escaldes+Engordany" target="_blank" rel="noopener">Radio Andorra (Performance Venue)</a></div>
+    </div>
+  </div>
+
+  <!-- DRIVE INFO -->
+  <div class="drive-card">
+    <div class="drive-title">🚗 Drive Metrics: Andorran Mountain Circuit</div>
+    ⏱ <strong>Driving Time:</strong> Approximately 1½–2 hours total, excluding time spent walking and exploring.<br>
+    🛣 <strong>Roads:</strong> CG-2 ➔ CS-240 ➔ CG-3 (Ordino Valley) ➔ Vall d'Incles Access<br>
+    🌄 <strong>Scenery:</strong> Soaring Pyrenean peaks, steep pine valleys, glacial river basins, slate villages<br>
+    💳 <strong>Tolls:</strong> None<br>
+    ⛰ <strong>Road Type:</strong> Steep mountain switchbacks & high pass roads
+  </div>
+
+  <div class="card">
+    <span class="priority-badge badge-must">🟢 MUST DO</span>
+    <h3 style="font-size: 15px; margin-bottom: 4px;">Alpine Architecture & Glacial Valleys</h3>
+
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Mirador+Roc+del+Quer+Canillo+Andorra" target="_blank" rel="noopener">Mirador Roc del Quer</a>
+    </div>
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> 30–45 min</div>
+      <div class="attraction-item">🚶 <strong>Walking:</strong> Short path</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Mirador+Roc+del+Quer+Canillo+Andorra" target="_blank" rel="noopener">Mirador Lot</a></div>
+      <div class="attraction-item">🎟 <strong>Ticket:</strong> 🎟 Reserve Ahead (Timed Combo)</div>
+      <div class="attraction-item attraction-full">🏔 <strong>Focus:</strong> Cantilevered steel platform hanging dramatically over Canillo valley</div>
+    </div>
+
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Pont+Tibeta+Canillo+Andorra" target="_blank" rel="noopener">Canillo Tibetan Bridge</a>
+    </div>
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> ~45 min</div>
+      <div class="attraction-item">🚶 <strong>Walking:</strong> Suspension bridge</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Pont+Tibeta+Canillo+Andorra" target="_blank" rel="noopener">Shuttle Lot</a></div>
+      <div class="attraction-item">🎟 <strong>Ticket:</strong> 🎟 Reserve Ahead</div>
+    </div>
+
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Ordino+Andorra" target="_blank" rel="noopener">Ordino Historic Center</a>
+    </div>
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> ~45–60 min</div>
+      <div class="attraction-item">🚶 <strong>Walking:</strong> Easy stroll</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Ordino+Andorra" target="_blank" rel="noopener">Underground Lot</a></div>
+      <div class="attraction-item">🎟 <strong>Ticket:</strong> Free stroll</div>
+      <div class="attraction-item attraction-full">☕ <strong>Focus:</strong> Natural place to slow down, have coffee or lunch, and enjoy the village before heading back into the mountains.</div>
+    </div>
+
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Vall+dIncles+Andorra" target="_blank" rel="noopener">Vall d'Incles — Scenic Alpine Walk (Optional)</a>
+    </div>
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> 60–90 min</div>
+      <div class="attraction-item">🚶 <strong>Pacing:</strong> Flexible stroll</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Vall+dIncles+Andorra" target="_blank" rel="noopener">Valley Entry Lot</a></div>
+      <div class="attraction-item">🌲 <strong>Focus:</strong> Streams & meadows</div>
+      <div class="attraction-item attraction-full">🍃 This is not a destination hike. Follow the valley, enjoy the mountain streams and alpine scenery, and simply turn around whenever you've had enough. The goal is to experience the landscape, not complete a trail.</div>
+    </div>
+
+    <!-- TIMELINE DAY 3 -->
+    <div class="timeline">
+      <div class="timeline-event">
+        <div class="time-stamp">Morning</div>
+        <div class="event-desc">Mirador Roc del Quer & Tibetan Bridge</div>
+        <div class="event-sub">Take in dramatic valley views from the cantilevered lookout and cross the suspension bridge.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">Late Morning / Lunch</div>
+        <div class="event-desc">Ordino Village Stroll & Coffee / Lunch</div>
+        <div class="event-sub">Relaxed coffee or lunch in the historic village square.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">Afternoon</div>
+        <div class="event-desc">Vall d'Incles Flexible Alpine Walk</div>
+        <div class="event-sub">Flexible 60–90 minute alpine walk. No required destination—walk until satisfied, then return.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">Late Afternoon</div>
+        <div class="event-desc">Return to Blackpine Hotel</div>
+        <div class="event-sub">Return to hotel to relax and reset before the evening performance.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">Evening</div>
+        <div class="event-desc">Radio by Cirque du Soleil</div>
+        <div class="event-sub">CORE TRIP EVENT. Second performance of Radio. Focus on technical staging, rigging, choreography, and lighting design.</div>
+      </div>
+    </div>
+
+    <div class="block-box block-fallback">
+      <div class="block-title">🚨 IF I FALL BEHIND TODAY:</div>
+      If time becomes tight, shorten or skip the Vall d'Incles walk. Preserve Mirador Roc del Quer, the Tibetan Bridge, Ordino, and a relaxed return to the hotel before Radio.
+    </div>
+
+    <div class="next-stop-box">
+      <div>
+        <div class="next-stop-label">NEXT STOP</div>
+        <div class="next-stop-name"><a href="https://www.google.com/maps/dir/?api=1&destination=Pont+Vell+Besalu" target="_blank" rel="noopener">Castellfollit de la Roca / Besalú</a></div>
+      </div>
+      <div class="next-stop-drive">2H 30M DRIVE</div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       DAY 4
+       ========================================== -->
+  <div class="day-header">
+    <div class="day-title">Monday, August 3</div>
+    <div class="day-theme">Theme: From Mountains to Medieval</div>
+  </div>
+
+  <div class="scorecard">
+    <div class="score-item"><span class="score-label">Architecture</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Landscape</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Photography</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Food</span><span class="score-stars">★★★★☆</span></div>
+    <div class="score-item"><span class="score-label">Walking</span><span class="score-stars">★★★★☆</span></div>
+    <div class="score-item"><span class="score-label">Driving</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="energy-pill">Energy: 🟢 Easy (Slowest Pace of Trip)</div>
+  </div>
+
+  <!-- ROUTE MAP SCREENSHOT -->
+  <div class="map-container">
+    <div class="map-header">Google Maps Route: Andorra ➔ Castellfollit ➔ Besalú</div>
+    <img src="map_day4_andorra_besalu.png" alt="Google Maps Route: Andorra to Besalú" class="map-img-placeholder" style="min-height: 140px;" />
+  </div>
+
+  <!-- TODAY'S NAVIGATION FLOW -->
+  <div class="nav-box">
+    <div class="nav-title">🧭 Launch Navigation in Google Maps</div>
+    <div class="nav-flow">
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Mirador+de+Castellfollit+de+la+Roca" target="_blank" rel="noopener">Castellfollit de la Roca Overlook</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Aparcament+Besalu+Avinguda+del+President+Companys" target="_blank" rel="noopener">Besalú Main Riverside Parking</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Pont+Vell+Besalu" target="_blank" rel="noopener">Pont Vell Fortified Bridge</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Casa+Marcial+Besalu" target="_blank" rel="noopener">Hotel Casa Marcial</a></div>
+    </div>
+  </div>
+
+  <!-- DRIVE INFO -->
+  <div class="drive-card">
+    <div class="drive-title">🚗 Drive Metrics: Andorra ➔ Besalú</div>
+    ⏱ <strong>Driving Time:</strong> ~2 hr 30 min (149 km)<br>
+    🛣 <strong>Roads:</strong> N-260 (Scenic Pyrenean Highway) ➔ C-26 ➔ C-66<br>
+    🌄 <strong>Scenery:</strong> Panoramic mountain passes, volcanic region gorges, medieval valley entry<br>
+    💳 <strong>Tolls:</strong> None<br>
+    ⛰ <strong>Road Type:</strong> High-altitude mountain highway ➔ gentle regional road
+  </div>
+
+  <div class="card">
+    <span class="priority-badge badge-time">🟡 IF YOU HAVE TIME</span>
+    <h3 style="font-size: 15px; margin-bottom: 4px;">Castellfollit de la Roca Detour</h3>
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Mirador+de+Castellfollit+de+la+Roca" target="_blank" rel="noopener">Castellfollit de la Roca Overlook</a>
+    </div>
+
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> 15–30 min</div>
+      <div class="attraction-item">🚶 <strong>Walking:</strong> Short path</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Mirador+de+Castellfollit+de+la+Roca" target="_blank" rel="noopener">Entry Cliffside Lot</a></div>
+      <div class="attraction-item">🎟 <strong>Ticket:</strong> Free viewpoint</div>
+      <div class="attraction-item attraction-full">📸 <strong>Focus:</strong> 50m basalt lava cliff settlement photo</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="priority-badge badge-must">🟢 MUST DO</span>
+    <h3 style="font-size: 15px; margin-bottom: 4px;">Besalú Defensive Urbanism</h3>
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Pont+Vell+Besalu" target="_blank" rel="noopener">Besalú Pont Vell</a>
+    </div>
+
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> ~3 hours</div>
+      <div class="attraction-item">🚶 <strong>Walking:</strong> Cobblestones</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Aparcament+Besalu+Avinguda+del+President+Companys" target="_blank" rel="noopener">Riverside Main Lot</a></div>
+      <div class="attraction-item">🎟 <strong>Ticket:</strong> Free town access</div>
+      <div class="attraction-item attraction-full">🌉 <strong>Focus:</strong> Walk BOTH sides of 12th-century Pont Vell bridge</div>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-title">
+        <span>🏨 <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Casa+Marcial+Besalu" target="_blank" rel="noopener">Hotel Casa Marcial</a></span>
+        <span style="font-size: 10px; color: var(--accent-gold);">BESALÚ</span>
+      </div>
+      <div class="wallet-grid">
+        <div class="wallet-field">
+          <span class="wallet-label">Address</span>
+          <span class="wallet-value"><a href="https://www.google.com/maps/dir/?api=1&destination=Carrer+Tallaferro+15+Besalu+Spain" target="_blank" rel="noopener">15 Carrer Tallaferro, 17850 Besalú</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Phone</span>
+          <span class="wallet-value"><a href="tel:+34608029427">+34 608 02 94 27</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Confirmation</span>
+          <span class="wallet-value-mono">BBE26072821739770</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Rate</span>
+          <span class="wallet-value">€190.99 prepaid</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Check-in / Out</span>
+          <span class="wallet-value">4:00 PM / 11:00 AM</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Parking Notes</span>
+          <span class="wallet-value"><a href="https://www.google.com/maps/dir/?api=1&destination=Aparcament+Besalu+Avinguda+del+President+Companys" target="_blank" rel="noopener">Park Outside Wall</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE DAY 4 -->
+    <div class="timeline">
+      <div class="timeline-event">
+        <div class="time-stamp">11:00 AM</div>
+        <div class="event-desc">Depart Andorra via N-260</div>
+        <div class="event-sub">Scenic drive across Pyrenean foothill passes.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">1:15 PM</div>
+        <div class="event-desc">Castellfollit de la Roca Stop</div>
+        <div class="event-sub">Brief 20-min cliff photo stop.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">2:00 PM</div>
+        <div class="event-desc">Arrive Besalú & Stroll</div>
+        <div class="event-sub">Park at main riverside lot. Walk Pont Vell bridge, old town, and grab coffee.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">4:00 PM</div>
+        <div class="event-desc">Check-in at Hotel Casa Marcial</div>
+        <div class="event-sub">Understated hotel. The town is your lobby.</div>
+      </div>
+    </div>
+
+    <div class="block-box block-fallback">
+      <div class="block-title">🚨 IF I FALL BEHIND TODAY:</div>
+      <strong>Skip Castellfollit de la Roca.</strong> Drive directly to Besalú to preserve your 3 hours in town.
+    </div>
+
+    <div class="next-stop-box">
+      <div>
+        <div class="next-stop-label">NEXT STOP</div>
+        <div class="next-stop-name"><a href="https://www.google.com/maps/dir/?api=1&destination=Aparcament+Saba+Berenguer+i+Carnicer+Girona" target="_blank" rel="noopener">Girona Old Town</a></div>
+      </div>
+      <div class="next-stop-drive">30 MIN DRIVE</div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       DAY 5
+       ========================================== -->
+  <div class="day-header">
+    <div class="day-title">Tuesday, August 4</div>
+    <div class="day-theme">Theme: Design & Gastronomy</div>
+  </div>
+
+  <div class="scorecard">
+    <div class="score-item"><span class="score-label">Architecture</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Landscape</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="score-item"><span class="score-label">Photography</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Food</span><span class="score-stars">★★★★★</span></div>
+    <div class="score-item"><span class="score-label">Walking</span><span class="score-stars">★★★★☆</span></div>
+    <div class="score-item"><span class="score-label">Driving</span><span class="score-stars">★★☆☆☆</span></div>
+    <div class="energy-pill">Energy: 🟢 Very Easy</div>
+  </div>
+
+  <!-- ROUTE MAP SCREENSHOT -->
+  <div class="map-container">
+    <div class="map-header">Google Maps Route: Besalú ➔ Girona ➔ Esperit Roca</div>
+    <img src="map_day5_girona_esperit.png" alt="Google Maps Route: Girona to Esperit Roca" class="map-img-placeholder" style="min-height: 140px;" />
+  </div>
+
+  <!-- TODAY'S NAVIGATION FLOW -->
+  <div class="nav-box">
+    <div class="nav-title">🧭 Launch Navigation in Google Maps</div>
+    <div class="nav-flow">
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Aparcament+Saba+Berenguer+i+Carnicer+Girona" target="_blank" rel="noopener">Saba Berenguer i Carnicer Parking</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Pont+de+les+Peixateries+Velles+Girona" target="_blank" rel="noopener">Eiffel Iron Bridge & Jewish Quarter</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Girona+Cathedral" target="_blank" rel="noopener">Girona Cathedral Stairs</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Esperit+Roca+Sant+Julia+de+Ramis" target="_blank" rel="noopener">Hotel Esperit Roca</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Restaurant+Esperit+Roca+Sant+Julia+de+Ramis" target="_blank" rel="noopener">Fontané Restaurant (On Site)</a></div>
+    </div>
+  </div>
+
+  <!-- DRIVE INFO -->
+  <div class="drive-card">
+    <div class="drive-title">🚗 Drive Metrics: Besalú ➔ Girona ➔ Esperit Roca</div>
+    ⏱ <strong>Driving Time:</strong> ~30 min to Girona (35 km) | ~12 min to Esperit Roca (10 km)<br>
+    🛣 <strong>Roads:</strong> C-66 South ➔ Girona ➔ C-66 North<br>
+    🌄 <strong>Scenery:</strong> Rolling farmland, river plains, hilltop fortress resort<br>
+    💳 <strong>Tolls:</strong> None<br>
+    ⛰ <strong>Road Type:</strong> Easy flat highway & brief fortress hill climb
+  </div>
+
+  <div class="card">
+    <span class="priority-badge badge-must">🟢 MUST DO</span>
+    <h3 style="font-size: 15px; margin-bottom: 4px;">Girona Architectural Excursion</h3>
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Aparcament+Saba+Berenguer+i+Carnicer+Girona" target="_blank" rel="noopener">Saba Berenguer i Carnicer Parking</a>
+    </div>
+
+    <div class="attraction-grid">
+      <div class="attraction-item">⏱ <strong>Visit:</strong> 4–5 hours</div>
+      <div class="attraction-item">🚶 <strong>Walking:</strong> Extensive stairs</div>
+      <div class="attraction-item">🅿 <strong>Parking:</strong> <a href="https://www.google.com/maps/dir/?api=1&destination=Aparcament+Saba+Berenguer+i+Carnicer+Girona" target="_blank" rel="noopener">Saba Garage</a></div>
+      <div class="attraction-item">🎟 <strong>Ticket:</strong> Cathedral fee</div>
+      <div class="attraction-item attraction-full">📐 <strong>Focus:</strong> Eiffel lattice bridge & 23m Gothic Cathedral vault</div>
+    </div>
+
+    <!-- HOTEL RESERVATION CARD ESPERIT ROCA -->
+    <div class="wallet-card">
+      <div class="wallet-title">
+        <span>🏨 <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Esperit+Roca+Sant+Julia+de+Ramis" target="_blank" rel="noopener">Hotel Esperit Roca</a></span>
+        <span style="font-size: 10px; color: var(--accent-gold);">SANT JULIÀ DE RAMIS</span>
+      </div>
+      <div class="wallet-grid">
+        <div class="wallet-field">
+          <span class="wallet-label">Address</span>
+          <span class="wallet-value"><a href="https://www.google.com/maps/dir/?api=1&destination=Carrer+Major+Entrada+2+17481+Sant+Julia+de+Ramis+Girona+Spain" target="_blank" rel="noopener">Carrer Major Entrada 2, 17481 Sant Julià</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Phone</span>
+          <span class="wallet-value"><a href="tel:+34872201441">+34 872 20 14 41</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Website</span>
+          <span class="wallet-value"><a href="http://www.hotelesperitroca.com/" target="_blank" rel="noopener">hotelesperitroca.com</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Confirmation</span>
+          <span class="wallet-value-mono">20615</span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Dinner Booking</span>
+          <span class="wallet-value"><a href="https://www.google.com/maps/dir/?api=1&destination=Restaurant+Esperit+Roca+Sant+Julia+de+Ramis" target="_blank" rel="noopener">Fontané Menu Prepaid (€70)</a></span>
+        </div>
+        <div class="wallet-field">
+          <span class="wallet-label">Check-in / Out</span>
+          <span class="wallet-value">3:00 PM / 12:00 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE DAY 5 -->
+    <div class="timeline">
+      <div class="timeline-event">
+        <div class="time-stamp">10:30 AM</div>
+        <div class="event-desc">Drive Besalú to Girona</div>
+        <div class="event-sub">Park at Saba Berenguer i Carnicer garage.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">11:00 AM – 2:30 PM</div>
+        <div class="event-desc">Girona Old Town Exploration</div>
+        <div class="event-sub">Walk Eiffel Bridge, Jewish Quarter, Cathedral stairs, and city walls.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">3:00 PM</div>
+        <div class="event-desc">Check-in at Hotel Esperit Roca</div>
+        <div class="event-sub">MAIN DESTINATION. Spend the entire afternoon at the hilltop fortress pool.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">Evening</div>
+        <div class="event-desc">Fontané Tasting Menu</div>
+        <div class="event-sub">Prepaid tasting menu on site. Experience culinary craftsmanship.</div>
+      </div>
+    </div>
+
+    <div class="block-box block-food">
+      <div class="block-title">🍷 FOOD STRATEGY</div>
+      Do NOT eat a heavy lunch in Girona! Fontané dinner is tonight (prepaid). Keep lunch light so you enjoy the tasting menu.
+    </div>
+
+    <div class="block-box block-fallback">
+      <div class="block-title">🚨 IF I FALL BEHIND TODAY:</div>
+      <strong>Skip lunch, not Girona.</strong> Grab a light pastry on the go to protect your 4+ hours at Esperit Roca.
+    </div>
+
+    <div class="next-stop-box">
+      <div>
+        <div class="next-stop-label">NEXT STOP</div>
+        <div class="next-stop-name"><a href="https://www.google.com/maps/dir/?api=1&destination=National+Car+Rental+Barcelona+Airport+Terminal+1" target="_blank" rel="noopener">BCN Airport Terminal 1</a></div>
+      </div>
+      <div class="next-stop-drive">1H 20M DRIVE</div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       DAY 6
+       ========================================== -->
+  <div class="day-header">
+    <div class="day-title">Wednesday, August 5</div>
+    <div class="day-theme">Theme: One Last Morning</div>
+  </div>
+
+  <div class="scorecard">
+    <div class="score-item"><span class="score-label">Architecture</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="score-item"><span class="score-label">Landscape</span><span class="score-stars">★★★☆☆</span></div>
+    <div class="score-item"><span class="score-label">Photography</span><span class="score-stars">★★☆☆☆</span></div>
+    <div class="score-item"><span class="score-label">Food</span><span class="score-stars">★★★★☆</span></div>
+    <div class="score-item"><span class="score-label">Walking</span><span class="score-stars">★☆☆☆☆</span></div>
+    <div class="score-item"><span class="score-label">Driving</span><span class="score-stars">★★★★☆</span></div>
+    <div class="energy-pill">Energy: 🟢 Easy Departure</div>
+  </div>
+
+  <!-- ROUTE MAP SCREENSHOT -->
+  <div class="map-container">
+    <div class="map-header">Google Maps Route: Esperit Roca ➔ BCN Airport Terminal 1</div>
+    <img src="map_day6_esperit_bcn.png" alt="Google Maps Route: Esperit Roca to BCN" class="map-img-placeholder" style="min-height: 140px;" />
+  </div>
+
+  <!-- TODAY'S NAVIGATION FLOW -->
+  <div class="nav-box">
+    <div class="nav-title">🧭 Launch Navigation in Google Maps</div>
+    <div class="nav-flow">
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Esperit+Roca+Sant+Julia+de+Ramis" target="_blank" rel="noopener">Hotel Esperit Roca Grounds</a></div>
+      <div class="nav-arrow">↓</div>
+      <div class="nav-step">📍 <a href="https://www.google.com/maps/dir/?api=1&destination=National+Car+Rental+Barcelona+Airport+Terminal+1" target="_blank" rel="noopener">National Car Rental Barcelona Airport Terminal 1</a></div>
+    </div>
+  </div>
+
+  <!-- DRIVE INFO -->
+  <div class="drive-card">
+    <div class="drive-title">🚗 Drive Metrics: Esperit Roca ➔ BCN Airport</div>
+    ⏱ <strong>Driving Time:</strong> ~1 hr 20 min (115 km)<br>
+    🛣 <strong>Roads:</strong> AP-7 South Highway<br>
+    🌄 <strong>Scenery:</strong> Coastal highway plain<br>
+    💳 <strong>Tolls:</strong> Yes (AP-7 section)<br>
+    ⛰ <strong>Road Type:</strong> Easy multi-lane highway
+  </div>
+
+  <div class="card">
+    <span class="priority-badge badge-must">🟢 MUST DO</span>
+    <h3 style="font-size: 15px; margin-bottom: 4px;">Return Journey to Orlando</h3>
+    <div class="maps-link-card">
+      📍 <a href="https://www.google.com/maps/dir/?api=1&destination=National+Car+Rental+Barcelona+Airport+Terminal+1" target="_blank" rel="noopener">Barcelona Airport Terminal 1 Rental Car Return</a>
+    </div>
+
+    <!-- TIMELINE DAY 6 -->
+    <div class="timeline">
+      <div class="timeline-event">
+        <div class="time-stamp">Morning</div>
+        <div class="event-desc">Breakfast & Final Walk</div>
+        <div class="event-sub">Enjoy breakfast at Esperit Roca. Stroll fortress grounds one last time.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">10:45 AM</div>
+        <div class="event-desc">Drive AP-7 South to BCN</div>
+        <div class="event-sub">Direct highway drive to airport (~1h 20m).</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">1:00 PM</div>
+        <div class="event-desc">Drop Off National Rental Car</div>
+        <div class="event-sub">Terminal 1 rental car drop-off area.</div>
+      </div>
+      <div class="timeline-event">
+        <div class="time-stamp">3:15 PM</div>
+        <div class="event-desc">Flight DL 251 BCN ➔ BOS</div>
+        <div class="event-sub">Delta One service. Layover in Boston (2h 39m) ➔ DL 1513 to Orlando (MCO landing at 11:34 PM).</div>
+      </div>
+    </div>
+
+    <div class="block-box block-fallback">
+      <div class="block-title">🚨 IF I FALL BEHIND TODAY:</div>
+      <strong>Skip nothing.</strong> Just enjoy breakfast and leave on time.
+    </div>
+  </div>
+
+</body>
+</html>
